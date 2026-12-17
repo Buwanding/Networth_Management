@@ -1,0 +1,17 @@
+import { createSelector } from "@reduxjs/toolkit";
+import type { RootState } from "../../store";
+export const selectData = (s: RootState) => s.data;
+export const selectBanks = (s: RootState) => s.data.banks;
+export const selectAssets = (s: RootState) => s.data.assets;
+export const selectLoans = (s: RootState) => s.data.loans;
+export const selectDebts = (s: RootState) => s.data.debts;
+export const selectTransactions = (s: RootState) => s.data.transactions;
+export const selectInterest = (s: RootState) => s.data.interest;
+export const selectDataLoading = (s: RootState) => s.data.loading;
+export const selectDataSaving = (s: RootState) => s.data.saving;
+export const selectDataError = (s: RootState) => s.data.error;
+export const selectLoanBalance = createSelector([selectLoans], (rows) => rows.filter(x => x.status === "active").reduce((n, x) => n + Math.max(0, Number(x.principal) - Number(x.principal_paid ?? 0)), 0));
+export const selectDebtBalance = createSelector([selectDebts], (rows) => rows.filter(x => x.status === "active").reduce((n, x) => n + Math.max(0, Number(x.principal) - Number(x.principal_paid ?? 0)), 0));
+export const selectBankBalance = createSelector([selectBanks], (rows) => rows.reduce((n, x) => n + Number(x.balance), 0));
+export const selectOtherAssets = createSelector([selectAssets], (rows) => rows.reduce((n, x) => n + Number(x.current_value), 0));
+export const selectNetWorth = createSelector([selectBankBalance, selectOtherAssets, selectLoanBalance, selectDebtBalance], (banks, assets, loans, debts) => banks + assets + loans - debts);

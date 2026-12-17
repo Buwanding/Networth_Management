@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Worthwise — Net Worth Tracker
 
 React + TypeScript + Vite + Tailwind CSS v4 + Supabase + Redux Toolkit + Redux Saga.
@@ -37,3 +38,6 @@ Financial operations use PostgreSQL functions so payment allocation and balance/
 - Debt repayments are split similarly. Only principal reduces liabilities; interest is an expense.
 - Bank interest is a simple-interest estimate; recorded interest entries are what count as realized interest.
 - This is a personal tracker, not a bank connection or tax/accounting system.
+=======
+# Networth_Management
+>>>>>>> 1de28297dcbfb224e48d3e33e2675d2ad0250397
